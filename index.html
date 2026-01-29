@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Midterm Report - Deep Transplant</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #fff;
+        }
+
+        h1 {
+            color: #333;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #333;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            color: #333;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        h4 {
+            color: #333;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        ul,
+        ol {
+            margin-bottom: 15px;
+            padding-left: 30px;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+
+        strong {
+            font-weight: bold;
+        }
+
+        em {
+            font-style: italic;
+        }
+
+        a {
+            color: #0066cc;
+            text-decoration: underline;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #666;
+            font-size: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #ddd;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f4f4f4;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Section -->
+    <div class="header">
+        <h1>Deep Transplant - Predicting Survival and Cancer Recurrence in Liver Transplants</h1>
+        <p><strong>CS 7641 Machine Learning Midterm Report</strong></p>
+        <p>Group 49<br>
+            Date: November 7, 2025</p>
+    </div>
+
+    <h2 id="1-introduction">1. Introduction</h2>
+    <p>Liver transplant (LT) is the standard treatment for patients with end-stage liver disease, yet the process, from
+        candidacy-evaluation to post-transplant management, is complicated. Clinicians need to consolidate a wide range
+        of heterogeneous data, including demographics, lab values, pathology, imaging, etc., to make critical decisions.
+        Existing clinical scoring systems like the Model for End-Stage Liver Disease (MELD) prioritize urgency but often
+        fall short in predicting utility (post-transplant survival) causing suboptimal organ allocation and higher
+        mortality rates.</p>
+    <p>AI and ML could help solve these problems to overcome the limitations of traditional, linear statistical models.
+        These methods can efficiently process large, longitudinal datasets and determine complex, non-linear
+        relationships between donors, recipients, and operative factors that influence outcomes.</p>
+    <h2 id="2-problem-definition">2. Problem Definition</h2>
+    <h3 id="problem">Problem</h3>
+    <ul>
+        <li>The decision-making process during LT suffers because of a lack of reliable, data-driven tools. Current
+            scoring systems are limited because:</li>
+        <li>Optimize Prioritization/Utility: Immediate need of patients and survival chances of multiple receivers to be
+            gauged before allocation.</li>
+        <li>Predict Long-Term Outcomes: Failure to forecast long-term outcomes (5-year survival, graft failure, HCC
+            recurrence) using complex, multi-modal data.</li>
+    </ul>
+    <h3 id="motivation">Motivation</h3>
+    <p>The need for AI-driven solutions is motivated by several factors:</p>
+    <ul>
+        <li>High Waitlist Mortality: High mortality rates are observed despite MELD scores. Optimizing allocation using
+            predictive models can reduce waitlist deaths.</li>
+        <li>Subjectivity: Decisions for assessing donors are generally subjective. AI-systems could provide more
+            objective tools to make decisions.</li>
+        <li>Patient Management: Post-transplant, being able to predict complications like graft failure would allow for
+            more personalized care.</li>
+    </ul>
+    <p>In plain terms, our work addresses three critical areas in liver transplantation: HCC Recurrence (completed and
+        evaluated), Mortality Prediction, and Graft Failure. Moving forward, a stretch goal involves binning the
+        continuous time-to-event data for each of these three outcomes to enable structured Survival Analysis.</p>
+    <h2 id="3-methods">3. Methods</h2>
+    <h3 id="a-data-preprocessing-method-implemented">A. Data Preprocessing Method Implemented</h3>
+    <p>All data processing steps were executed using Python/Pandas (as detailed in main.ipynb).</p>
+    <ol>
+        <li><strong>File Conversion and NaN Handling:</strong>
+            <p>Initial .dat and .htm files were converted to .csv format. Placeholder null values (.) were consistently replaced
+        with NaN for proper processing.</p>
+        </li>
+        <li><strong>Target filtering and variable creation:</strong>
+            <p>HCC Recurrence:</p>
+            <ul>
+                <li>A new binary target variable, HCC_RECURRENCE, was created from the MALIG_PRETX_TUMOR column, with
+                    &#39;Y&#39; mapped to 1 (Recurrence) and &#39;N&#39; mapped to 0 (No Recurrence).</li>
+                <li>This resulted in a final modeling dataset of 29,295 samples.</li>
+            </ul>
+            <p>Mortality Prediction:</p>
+            <ul>
+                <li>A binary target variable, MORTALITY, was defined directly from the PSTATUS column, with 1 mapped to Death
+                    and 0 mapped to Alive; records with null PSTATUS were removed during cleaning.</li>
+                <li>This resulted in a final modeling dataset of 229,415 samples (88,428 deaths; 140,987 alive).</li>
+            </ul>
+            <p>Graft Failure:</p>
+            <ul>
+                <li>The target variable, GRF_STAT, was an existing value with &#39;Y&#39; for Graft Failures and &#39;N&#39; as
+                    non-rejection of transplanted graft.</li>
+                <li>These values were encoded to &#39;0&#39; and &#39;1&#39; as a binary variable, and rows with null values
+                    were removed.</li>
+                <li>This resulted in a final modeling dataset of 207,858 samples (31,640 failures; 176,218 success).</li>
+            </ul>
+            <p>Decoding and Feature Type Conversion:</p>
+            <ul>
+                <li>Categorical features that utilized numeric codes (e.g., &#39;1&#39;, &#39;2&#39;, &#39;3&#39; for ABO
+                    compatibility) were successfully decoded and mapped to their descriptive string values (e.g.,
+                    &#39;Identical&#39;, &#39;Compatible&#39;) using the provided lookup file (data_encodings.csv). This
+                    step prevented the models from misinterpreting these nominal categories as continuous ordinal data, thus
+                    avoiding spurious correlations and ensuring accurate representation of the underlying clinical factors.
+                </li>
+            </ul>
+        </li>
+        <li><strong>Multi-File Merging (Feature Aggregation):</strong>
+    <p>For HCC recurrence central <strong>LIVER_DATA</strong> file (one row per patient/transplant event) was used as
+        the core record for all prediction tasks (HCC recurrence, graft failure, and mortality). The integration of
+        auxiliary data is managed via the primary key (patient ID), TRR_ID_CODE, using context-specific merging, and
+        aggregation logic.</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Auxiliary Data File</th>
+                <th>Relationship to LIVER_DATA</th>
+                <th>Target Context</th>
+                <th>Aggregation Strategy</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>LIVER_EXPLANT_DATA</td>
+                <td>One-to-One</td>
+                <td>HCC Recurrence</td>
+                <td>Direct left merge. Provides static pre-transplant pathology details (e.g., tumor size, vascular
+                    invasion).</td>
+            </tr>
+            <tr>
+                <td>LIVER_IMMUNO_DISCHARGE_DATA</td>
+                <td>One-to-One</td>
+                <td>HCC Recurrence</td>
+                <td>Direct left merge. Provides static post-transplant immunosuppression status at discharge.</td>
+            </tr>
+            <tr>
+                <td>LIVER_MALIG_FOLLOWUP_DATA</td>
+                <td>One-to-Many</td>
+                <td>HCC Recurrence</td>
+                <td>Filtered for valid tumor status (Y/N) and selected the <strong>most recent pre-transplant
+                        record</strong> using PX_STAT_DATE.</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>Table 1: Data Aggregation and Merging Strategy for HCC Recurrence Model</p>
+    <p>For Mortality prediction and Graft Failure, the LIVER_DATA file is used for all prediction tasks, as the data in
+        the auxiliary files is not relevant to these prediction tasks.</p>
+        </li>
+        <li><strong>Feature Reduction &amp; Imputation:</strong>
+            <p>Initially we had 632 features which were reduced to 297 features using the listed methods. After this systematic
+        reduction and cleaning we created a final modeling matrix of 29,295 samples and 297 features.</p>
+            <ul>
+                <li>High Missingness Filter: Features lacking sufficient data were removed. Columns with &gt;70% missing values
+                    were aggressively filtered out of the modeling subset.</li>
+                <li>High Cardinality Filter: Categorical features with &gt;50 unique values were removed to mitigate the risk of
+                    overfitting during encoding.</li>
+                <li>Identifier/Admin &amp; Duplicates: Removed non-clinical identifiers (e.g., WL_ID_CODE) and deduplicated
+                    near-duplicate measures (kept the variant with fewer nulls, e.g., one of HGT_CM_TCR vs INIT_HGT_CM, and one
+                    of WGT_KG_TCR vs INIT_WGT_KG).</li>
+                <li>Target Leakage Mitigation: We employed a generic, critical step in model preprocessing to remove columns
+                    that directly or indirectly reveal the target outcome, which would artificially inflate performance. For
+                    example, in the HCC Recurrence task, this involved dropping fields such as COD (Cause of Death), PX_STAT
+                    (patient outcome status), and related follow-up date fields, as their post-event nature leaks future
+                    information to the model.</li>
+                <li>Categorical Imputation and Encoding: All NaN values in the remaining categorical features were first imputed
+                    into a single &quot;Missing&quot; category to preserve the signal of data absence. The features were then
+                    prepared for modeling using Label Encoding.</li>
+                <li>Numeric Imputation: Missing values in the final numeric feature set were imputed using the median of the
+                    respective column.</li>
+            </ul>
+        </li>
+    </ol>
+    <h3 id="b-machine-learning-algorithms-implemented">B. Machine Learning Algorithms Implemented</h3>
+    <h4 id="i-algorithms-for-feature-selection">I. Algorithms for Feature Selection</h4>
+    <p>Because the merged OPTN/UNOS dataset was highly complex, with over 750 features before the initial filtering, a
+        strong Ensemble Feature Selection method was used. This method is considered a hybrid approach since it combines
+        both unsupervised and supervised techniques to select a reliable and predictive set of 50 features for the final
+        model training.</p>
+    <p>Supervised methods are useful for finding features that are strongly related to the target variable, which helps
+        improve prediction accuracy. However, they can sometimes select features that are too similar and repeat the
+        same information. On the other hand, unsupervised methods focus on the natural structure of the data, helping to
+        find features that are consistent, diverse, and not repetitive. The drawback is that they do not take the target
+        variable into account, so some selected features might not be useful for prediction.</p>
+    <p>By combining both approaches through Ensemble Feature Selection, it becomes possible to select features that are
+        both informative and non-redundant. This results in a more balanced, stable, and efficient model.</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Implemented ML Algorithm</th>
+                <th>Type</th>
+                <th>Justification for Selection</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Variance Thresholding</td>
+                <td>Unsupervised</td>
+                <td>Removes features with near-zero variance that provide no discriminative information, reducing
+                    dimensionality without requiring target labels.</td>
+            </tr>
+            <tr>
+                <td>PCA</td>
+                <td>Unsupervised</td>
+                <td>Identifies principal components that capture maximum variance in the data, enabling dimensionality
+                    reduction while preserving overall data structure.</td>
+            </tr>
+            <tr>
+                <td>Agglomeration</td>
+                <td>Unsupervised</td>
+                <td>Groups correlated features hierarchically to reduce redundancy and multicollinearity while
+                    maintaining data relationships.</td>
+            </tr>
+            <tr>
+                <td>Random Forest</td>
+                <td>Supervised</td>
+                <td>Provides robust feature importance scores through ensemble decision trees.</td>
+            </tr>
+            <tr>
+                <td>Gradient Boosting</td>
+                <td>Supervised</td>
+                <td>Sequentially builds weak learners to minimize prediction errors, highlighting features that
+                    contribute most to classification accuracy.</td>
+            </tr>
+            <tr>
+                <td>Ensemble Feature Selection</td>
+                <td>Supervised</td>
+                <td>Combines multiple tree-based models to capture complementary patterns in the data, emphasizing
+                    features that consistently enhance predictive performance across diverse learners.</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>Table 2: ML methods employed in the feature selection pipeline.</p>
+    <h4 id="ii-model-training">II. Model Training</h4>
+    <p>With the Feature Selection pipeline successfully deployed, we isolated a crucial set of 50 highly predictive
+        features. The next big hurdle was training robust models for this challenging binary classification, especially
+        given the severe 5.5:1 class imbalance. To tackle this, we didn&#39;t just throw standard models at the problem;
+        we deliberately chose a diverse ensemble of algorithms and configured them specifically with cost-sensitive
+        learning to ensure we prioritized Recall and F1-Score (critical for catching rare recurrence cases). This phase
+        focused on setting strong, well-benchmarked performance standards.</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Implemented ML Algorithm</th>
+                <th>Type</th>
+                <th>Justification for Selection</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>XGBoost (eXtreme Gradient Boosting)</td>
+                <td>Supervised (Ensemble/Boosting)</td>
+                <td>Known for high performance on tabular, imbalanced datasets. Used scale_pos_weight to counteract
+                    class imbalance.</td>
+            </tr>
+            <tr>
+                <td>Random Forest (RF)</td>
+                <td>Supervised (Ensemble/Bagging)</td>
+                <td>Robust to overfitting and able to capture non-linear relationships. Used
+                    class_weight=&#39;balanced&#39; for imbalance.</td>
+            </tr>
+            <tr>
+                <td>Gradient Boosting (GB)</td>
+                <td>Supervised (Ensemble/Boosting)</td>
+                <td>Provides strong predictive power and inherent feature importance scores.</td>
+            </tr>
+            <tr>
+                <td>Neural Network (MLPClassifier)</td>
+                <td>Supervised (Deep Learning/ANN)</td>
+                <td>Included as a deep learning method to test complex non-linear feature interactions, trained on
+                    StandardScaler-processed data.</td>
+            </tr>
+            <tr>
+                <td>Ensemble (Weighted Average)</td>
+                <td>Supervised (Meta-Model)</td>
+                <td>Combines the probability of individual models to create more robust and stable predictions.</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>Table 3: Implemented Machine Learning Algorithms for HCC Recurrence Prediction</p>
+    <p>The training phase focused on building a robust predictor for the binary classification task (HCC_RECURRENCE:
+        Yes/No).</p>
+    <p>The key considerations that drove our training methodology were:</p>
+    <ul>
+        <li>Handling Class Imbalance: With a 5.5:1 ratio of Non-Recurrence to Recurrence cases, standard training
+            methods risk favoring the majority class (predicting &quot;No Recurrence&quot; too often), leading to poor
+            Recall (missing actual recurrence cases). We addressed this using algorithm-specific weighting (e.g.,
+            scale_pos_weight in XGBoost and class_weight=&#39;balanced&#39; in Random Forest).</li>
+        <li>Capturing Non-Linearity: Given the complex, non-linear interactions common in heterogeneous clinical data
+            (e.g., how donor age interacts with recipient MELD), we deliberately included tree-based models (XGBoost,
+            RF, GB) and a Neural Network (MLP) to effectively model these relationships.</li>
+        <li>Model Stability and Combination: No single model is perfect. The training strategy concluded with a Weighted
+            Ensemble to combine the predictions of the individual models, aiming for a more stable, generalized, and
+            less biased final prediction than any individual predictor could offer.</li>
+    </ul>
+    <p>Then, the data was split into 70% for training and 30% for testing using stratification to ensure the class
+        distribution was maintained in both subsets. The features were scaled for the Neural Network, and class weights
+        were calculated for imbalanced learning.</p>
+    <p><strong>Beyond Traditional ML Methods:</strong></p>
+    <p>We also used a brain-inspired computational framework called HDC. It uses very high dimensional vectors called
+        hyper vectors to represent concepts or values, and information is distributed across these dimensions.</p>
+    <p>HDC transforms input from a low feature space to a very high-dimensional space through an encoding algorithm.
+        Typically, there are two main encoding algorithms used, Record Based Encoding and Kernel-Based encoding.</p>
+    <p>We used record-based bipolar encoding for our implementation. Record based bipolar encoding assigns random high
+        dimensional vectors (which have entries as either 1 or -1) to represent features and a fixed number of vectors
+        to represent their levels. The latter are called level-vectors which essentially represent the value of the
+        feature.</p>
+    <p>For example, if we have a continuous feature, say between 0 and 1, the feature itself is represented by a random
+        hyper vector (made of 1s and -1s) and the range is binned into the number of levels decided (Number of levels is
+        a hyperparameter). We use 100 levels. So, [0,1] is assigned 100 levels, and the values are quantized to 100
+        bins. These level vectors are generated by taking a starting random vector and then permutation a small portion
+        of it to represent the next level. This is the main reason for choosing record-based encoding.</p>
+    <p>Since most of the features we have are categorical with very few unique values, the level vectors we have become
+        well separated in the 100 bins and will have weaker dependence due to label encoding.</p>
+    <p>Training is done by adding (bundling) all vectors belonging to the same class together and later converting the
+        vector to bipolar by thresholding. This resulting vector is called a class hyper vector. Inference is done by
+        checking the similarity between the encoded query and the class hyper vectors obtained during training.</p>
+    <p>Advantages of HDC: Robust to noise and noisy features, tolerant to redundant/ weak features</p>
+    <p>Disadvantages: Cannot learn very complex relationships, needs large data per class</p>
+    <p><img src="assets/Figure1.png" /></p>
+    <p>Figure 1: Overview of Hyper Dimensional Computing (<a
+            href="https://www.researchgate.net/figure/Hyperdimensional-computing-classification-overview_fig1_360635919">Hyperdimensional
+            computing classification overview | Download Scientific Diagram</a>)</p>
+    <h2>4. Results and Discussion</h2>
+    <h3 id="hcc-recurrence">HCC Recurrence</h3>
+    <h4 id="a-quantitative-metrics">A. Quantitative Metrics</h4>
+    <p>Given the objective of predicting a rare event (HCC recurrence rate of 15.41% in the training set, and an
+        imbalance ratio of 5.5:1 on the test set), metrics such as AUC-ROC (discriminative ability) and F1-Score (a
+        harmonic mean of Precision and Recall) were prioritized over simple Accuracy.</p>
+    <p>The models were trained using algorithm-specific weighting to counteract class imbalance (e.g., scale_pos_weight
+        for XGBoost). All models were evaluated on a stratified 30% test set of 8,789 samples.</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Model</th>
+                <th>Accuracy</th>
+                <th>Precision</th>
+                <th>Recall (Sensitivity)</th>
+                <th>F1-Score</th>
+                <th>AUC-ROC</th>
+                <th>Specificity</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Ensemble (Weighted)</td>
+                <td>0.8557</td>
+                <td>0.5216</td>
+                <td>0.7749</td>
+                <td>0.6235</td>
+                <td>0.9107</td>
+                <td>0.8705</td>
+            </tr>
+            <tr>
+                <td>XGBoost</td>
+                <td>0.8327</td>
+                <td>0.4761</td>
+                <td>0.8458</td>
+                <td>0.6093</td>
+                <td>0.9096</td>
+                <td>0.8304</td>
+            </tr>
+            <tr>
+                <td>Gradient Boosting</td>
+                <td>0.8836</td>
+                <td>0.6785</td>
+                <td>0.4657</td>
+                <td>0.5523</td>
+                <td>0.9100</td>
+                <td>0.9598</td>
+            </tr>
+            <tr>
+                <td>Random Forest</td>
+                <td>0.8283</td>
+                <td>0.4680</td>
+                <td>0.8310</td>
+                <td>0.5988</td>
+                <td>0.9036</td>
+                <td>0.8278</td>
+            </tr>
+            <tr>
+                <td>Neural Network</td>
+                <td>0.8626</td>
+                <td>0.5968</td>
+                <td>0.3343</td>
+                <td>0.4286</td>
+                <td>0.8735</td>
+                <td>0.9588</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>Table 4: Summary of Performance Metrics:</p>
+    <p>In an effort to explore non-traditional machine learning models, we implemented a Hyperdimensional Computing
+        (HDC) model alongside our conventional ensemble classifiers. The initial results were highly encouraging: the
+        HDC model achieved an accuracy of 85.94% and a respectable recall of 0.602 on the challenging HCC recurrence
+        task.<br>While these metrics provide a solid baseline, further optimization is needed to match the leading
+        performance metrics achieved by our fine-tuned boosting methods.</p>
+    <p><img src="assets/Figure2.png" /></p>
+    <p>Figure 2: Comprehensive Performance Metrics for HCC Recurrence Prediction Models on Test Data</p>
+    <p>Looking at the T-SNE visualization provided below we can see that there is Significant class overlap between our
+        two classes. We have a complex, nonlinear relationship and the data from multiple clusters scattered across the
+        2D space. And unlike well separated datasets our classes don&#39;t form distinct groups, this explains that we
+        need more sophisticated ensemble models and higher dimensional data to achieve higher accuracy.</p>
+    <p><img src="assets/Figure3.jpg" /></p>
+
+    <p>Figure 3: Balanced t-SNE Visualization for HCC Recurrence (Equal Samples per Class)</p>
+    <h4 id="b-analysis-of-implemented-algorithms-and-baseline-comparison">B. Analysis of Implemented Algorithms and
+        Baseline Comparison</h4>
+    <p>The strong AUC-ROC scores (all tree-based models) indicate that the ensemble feature selection process
+        successfully identified a highly discriminative feature subset. The models perform significantly better than any
+        random or majority-class baseline.</p>
+    <p><img src="assets/Figure4.png" /></p>
+    <p>Figure 4: Comparison of Key Performance Metrics Between Implemented Models and a Randomized Baseline</p>
+    <h4 id="model-performance-insights">Model Performance Insights</h4>
+    <ul>
+        <li>XGBoost: This model performed the strongest in Recall (0.8458), successfully identifying the largest
+            proportion of true recurrence cases (True Positives). This indicates that the scale_pos_weight parameter
+            worked effectively to prioritize sensitivity, making this model preferred in a clinical setting were
+            avoiding false negatives (missing recurrence) is critical. However, this comes at the cost of the lowest
+            Precision (0.4761) (high False Positives).</li>
+        <li>Gradient Boosting (GB): Conversely, the GB model achieved the highest Precision (0.6785) and Specificity
+            (0.9598). It is highly accurate when it <em>does</em> predict recurrence, resulting in fewer false alarms
+            (False Positives). This model would be useful for optimizing resource allocation or planning intensive
+            interventions, but its lower Recall (0.4657) means it misses too many true cases.</li>
+        <li>Ensemble Model: The final Weighted Ensemble (combining the probability outputs) provided the most balanced
+            solution, achieving the highest F1-Score (0.6235) and the highest AUC-ROC (0.9107). This meta-model
+            successfully leveraged the strengths of the individual classifiers.</li>
+    </ul>
+    <h4 id="feature-importance-analysis">Feature Importance Analysis</h4>
+    <p>The Ensemble Feature Importance (averaged across three models) highlights the key clinical drivers of HCC
+        recurrence:</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Rank</th>
+                <th>Feature</th>
+                <th>Average Importance</th>
+                <th>Clinical Relevance</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>SKIN_SQUAMOUS</td>
+                <td>0.1526</td>
+                <td>Post-transplant malignancy history (non-HCC cancer)</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>DIAG</td>
+                <td>0.1510</td>
+                <td>Primary diagnosis for LT (underlying liver disease)</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>EXC_EVER_APPROVED_ANY</td>
+                <td>0.1110</td>
+                <td>History of any MELD exception (indicating complex status)</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>FUNC_STAT_TRF</td>
+                <td>0.0842</td>
+                <td>Functional status at follow-up (overall patient health)</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>SKIN_BASAL</td>
+                <td>0.0616</td>
+                <td>Post-transplant malignancy history (non-HCC cancer)</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>Table 5: Top 5 Predictive Features in our 50 feature for HCC Recurrence by Ensemble Importance</p>
+    <p>The prevalence of follow-up malignancy indicators (SKIN_SQUAMOUS, SKIN_BASAL) and pre-transplant disease
+        complexity (DIAG, EXC_EVER_APPROVED_ANY) confirms that the data-driven feature selection effectively captured
+        clinically relevant factors beyond simple lab values.</p>
+    <p><img style="width: 80%;" src="assets/Figure5.png" /></p>
+    <p>Figure 5: Top 20 Feature Importance Rankings for HCC Recurrence Prediction Across Three Tree-Based Models</p>
+    <h4 id="c-next-steps">C. Next Steps</h4>
+    <ul>
+        <li>Hyperparameter Tuning: Use RandomizedSearchCV or GridSearchCV on the top-performing tree models (XGBoost and
+            Ensemble). The objective function will be the F1-Score or a custom cost-sensitive function to specifically
+            optimize the trade-off between Precision and Recall.</li>
+        <li>Advanced Resampling: Implement SMOTE or ADASYN sampling techniques to generate synthetic minority samples in
+            the training set. This is necessary to address the remaining class imbalance and potentially boost the
+            Recall of the Neural Network and Gradient Boosting models.</li>
+        <li>Alternative Algorithms: Explore CatBoost and LightGBM to test if these modern boosting algorithms can
+            achieve marginal improvements, particularly in handling the heavily skewed, categorical-rich feature set.
+        </li>
+        <li>Binning: Classifying the continuous RECUR_DATE into clinical intervals (0-2 years, 2-5 years, &gt;5 years)
+            will be used to structure the data for an essential Time-to-Event Analysis, shifting the goal from binary
+            prediction to forecasting event timing</li>
+    </ul>
+    <h3 id="mortality-prediction-and-graft-failure">Mortality Prediction and Graft Failure</h3>
+    <p>So far, we have trained only the HDC model for mortality prediction. We suspect some data leakage
+        (post-transplant columns might have accidentally come into the prediction features during feature selection)
+        might have occurred in the graft failure case due to its high recall value and thus are looking into this. The
+        figure below shows the respective accuracies we got for the HDC model trained for all three applications of our
+        work: HCC Recurrence, Mortality Prediction and Graft failure.</p>
+    <p><img src="assets/Figure6.png" /></p>
+    <h4 id="next-steps-and-future-scope">Next Steps and Future Scope</h4>
+    <ul>
+        <li>Ensure features are all pre-transplant for graft failure confirm there is no data leakage</li>
+        <li>Trying random projection in level-vectors for HDC models</li>
+        <li>Trying to bin these with time bins ex: graft failure in less than a year etc. This will require training on
+            selected post-transplant features</li>
+    </ul>
+    <h2>5. Member Contributions</h2>
+    <p><strong>Gantt Chart</strong></p>
+    <p>Click <a
+            href="https://gtvault-my.sharepoint.com/:x:/g/personal/mrajadhyaksha7_gatech_edu/EY8EHgjAlgRKpfNtVfrVgbABlzMiJxoUtSnhAx5YGt_wfw?e=djh9KK">here</a>
+        to view the full-sized Gantt Chart.</p>
+    <p><img src="assets/Figure7.png" /></p>
+    <p><strong>Individual Contributions:</strong></p>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Midterm Contributions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Madhav</td>
+                <td>EDA &amp; Preprocessing (HCC, Mortality, Graft), Model Selection (HCC, Mortality, Graft), Results
+                    &amp; Docs (HCC)</td>
+            </tr>
+            <tr>
+                <td>Shourya</td>
+                <td>EDA &amp;Preprocessing (Graft, Mortality), Results &amp; Docs (Mortality), Model (Graft)</td>
+            </tr>
+            <tr>
+                <td>Vikas</td>
+                <td>EDA &amp; Preprocessing (HCC), Methods, Model (HCC &amp; Graft), Results &amp; Docs (HCC)</td>
+            </tr>
+            <tr>
+                <td>Pranav</td>
+                <td>EDA &amp; Preprocessing (HCC, Mortality), Results &amp; Discussion, Model (Graft &amp; Mortality),
+                    Results &amp; Docs (Graft &amp; Mortality)</td>
+            </tr>
+            <tr>
+                <td>Madhur</td>
+                <td>EDA &amp;Preprocessing (Graft, Mortality), Methods, Model (Graft), Results &amp; Docs (HCC)</td>
+            </tr>
+            <tr>
+                <td>All</td>
+                <td>Midterm Report</td>
+            </tr>
+        </tbody>
+    </table>
+    <h2>6. References</h2>
+    <p>[1] S. Arjmandmazidi, H. R. Heidari, T. Ghasemnejad, Z. Mori, L. Molavi, A. Meraji, S. Kaghazchi, E. M. Aghdam,
+        and S. Montazersaheb, &quot;An in-depth overview of artificial intelligence (AI) tool utilization across diverse
+        phases of organ transplantation,&quot; <em>Frontiers in Artificial Intelligence</em>, vol. 6, 2023, doi:
+        10.3389/frai.2023.1123451.</p>
+    <p>[2] M. Bhat, M. Rabindranath, B. S. Chara, and D. A. Simonetto, &quot;Artificial intelligence, machine learning,
+        and deep learning in liver transplantation,&quot; <em>Journal of Hepatology</em>, vol. 79, no. 1, pp. 187-201,
+        2023, doi: 10.1016/j.jhep.2023.02.024.</p>
+    <p>[3] A. Spann, A. Yasodhara, J. Kang, K. Watt, B. Wang, A. Goldenberg, and M. Bhat, &quot;Applying machine
+        learning in liver disease and transplantation: A comprehensive review,&quot; <em>Hepatology Communications</em>,
+        vol. 7, no. 8, pp. e0160, 2023, doi: 10.1097/HC9.0000000000000160.</p>
+    <p>[4] L. Ge and K. K. Parhi, &quot;Classification using hyperdimensional computing: A review,&quot; <em>Frontiers
+            in Neuroscience</em>, vol. 14, 2020, doi: 10.3389/fnins.2020.00416.</p>
+    <p>[5] J. Liu, M. Ma, Z. Zhu, Y. Wang, and H. Yang, &quot;HDC-IM: Hyperdimensional computing in-memory architecture
+        based on RRAM,&quot; <em>Proceedings of the 2021 IEEE International Electron Devices Meeting (IEDM)</em>, 2021,
+        doi: 10.1109/IEDM19574.2021.9720583.</p>
+
+    <div class="footer">
+        CS 7641 Machine Learning - Midterm Report - Group 49
+    </div>
+</body>
+
+</html>

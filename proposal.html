@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Proposal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
+            line-height: 1.6;
+            color: #dcddde;
+            background: linear-gradient(135deg, #1e1e1e 0%, #2d2d30 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #2f3136;
+            padding: 50px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            border: 1px solid #40444b;
+            position: relative;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #7c3aed, #a855f7, #3b82f6, #06b6d4);
+            border-radius: 12px 12px 0 0;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            border-bottom: 2px solid #40444b;
+            padding-bottom: 30px;
+            position: relative;
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #ffffff;
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #b9bbbe;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .author-info {
+            font-size: 14px;
+            color: #8e9297;
+            margin-bottom: 8px;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #ffffff;
+            margin: 40px 0 20px 0;
+            border-left: 4px solid #7c3aed;
+            padding-left: 20px;
+            font-weight: 600;
+            position: relative;
+        }
+
+        h1::before {
+            content: '§';
+            position: absolute;
+            left: -8px;
+            color: #7c3aed;
+            font-size: 20px;
+        }
+
+        h2 {
+            font-size: 20px;
+            color: #e3e5e8;
+            margin: 30px 0 15px 0;
+            border-bottom: 1px solid #40444b;
+            padding-bottom: 8px;
+            font-weight: 600;
+        }
+
+        h3 {
+            font-size: 18px;
+            color: #dcddde;
+            margin: 25px 0 12px 0;
+            font-weight: 500;
+        }
+
+        p {
+            margin-bottom: 18px;
+            text-align: justify;
+            text-indent: 20px;
+            color: #dcddde;
+            line-height: 1.7;
+        }
+
+        .abstract {
+            background: linear-gradient(135deg, #36393f 0%, #2f3136 100%);
+            padding: 30px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-left: 4px solid #a855f7;
+            border: 1px solid #40444b;
+            position: relative;
+        }
+
+        .abstract::before {
+            content: '💡';
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 20px;
+            opacity: 0.7;
+        }
+
+        .abstract h2 {
+            margin-top: 0;
+            color: #ffffff;
+            border-bottom: 1px solid #a855f7;
+        }
+
+        .abstract p {
+            text-indent: 0;
+            font-style: italic;
+            color: #b9bbbe;
+        }
+
+        ul, ol {
+            margin: 18px 0 18px 30px;
+            color: #dcddde;
+        }
+
+        li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        li::marker {
+            color: #7c3aed;
+        }
+
+        .references {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #40444b;
+            background: #36393f;
+            border-radius: 8px;
+            padding: 30px;
+        }
+
+        .reference-item {
+            margin-bottom: 12px;
+            text-indent: -20px;
+            margin-left: 20px;
+            color: #b9bbbe;
+            font-size: 14px;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #7c3aed20, #a855f720);
+            padding: 3px 6px;
+            border-radius: 4px;
+            border: 1px solid #7c3aed40;
+        }
+
+        .methodology {
+            background: linear-gradient(135deg, #36393f 0%, #2f3136 100%);
+            padding: 30px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border: 1px solid #40444b;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 25px 0;
+            border-radius: 8px;
+            border: 1px solid #40444b;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+            background: #36393f;
+        }
+
+        th, td {
+            border: 1px solid #40444b;
+            padding: 15px;
+            text-align: left;
+            color: #dcddde;
+        }
+
+        th {
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tr:nth-child(even) {
+            background: #2f3136;
+        }
+
+        tr:hover {
+            background: #40444b;
+            transition: background 0.2s ease;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid #40444b;
+            color: #8e9297;
+            font-size: 12px;
+        }
+
+        /* Code styling */
+        code {
+            background: #202225;
+            color: #7c3aed;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 13px;
+            border: 1px solid #40444b;
+        }
+
+        /* Links */
+        a {
+            color: #00b4d8;
+            text-decoration: none;
+            border-bottom: 1px solid #00b4d820;
+            transition: all 0.2s ease;
+        }
+
+        a:hover {
+            color: #90e0ef;
+            border-bottom-color: #90e0ef;
+        }
+
+        /* Strong text */
+        strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Emphasis */
+        em {
+            color: #a855f7;
+            font-style: italic;
+        }
+
+        /* Selection */
+        ::selection {
+            background: #7c3aed40;
+            color: #ffffff;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #2f3136;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #7c3aed;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a855f7;
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+                padding: 20px;
+                background: white;
+                border: none;
+            }
+            
+            .container::before {
+                display: none;
+            }
+            
+            h1, h2, h3, .title {
+                color: black;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+            
+            .title {
+                font-size: 24px;
+            }
+            
+            .subtitle {
+                font-size: 16px;
+            }
+            
+            h1 {
+                font-size: 20px;
+            }
+            
+            h2 {
+                font-size: 18px;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Focus styles */
+        *:focus {
+            outline: 2px solid #7c3aed;
+            outline-offset: 2px;
+        }
+
+        /* Image styling */
+        .image-container {
+            text-align: center;
+            margin: 50px 0 30px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, #36393f 0%, #2f3136 100%);
+            border-radius: 12px;
+            border: 1px solid #40444b;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid #40444b;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .image-container img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 40px rgba(124, 58, 237, 0.2);
+        }
+
+        .image-caption {
+            margin-top: 15px;
+            color: #b9bbbe;
+            font-size: 14px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="title">Deep Transplant - Predicting Survival and Cancer Recurrence in Liver Transplants</div>
+            <div class="subtitle">CS 7641 Machine Learning Project Proposal</div>
+            <div class="author-info">Group 49</div>
+            <div class="author-info">Date: October 2, 2025</div>
+        </div>
+
+        <!-- Introduction Section -->
+        <h1>Introduction</h1>
+        <p>
+            Liver transplantation (LT) is the standard treatment for end-stage liver disease, yet the process, from evaluation to post-transplant management, is complex. Clinicians must assess heterogeneous data including demographics, labs, pathology, and imaging. Existing scoring systems like MELD prioritize urgency but fall short in predicting utility (post-transplant survival), leading to suboptimal allocation and patients dying on waiting lists.
+        </p>
+        <p>
+            AI/ML can address these issues by processing large longitudinal datasets and identifying non-linear relationships among donors, recipients, and operative factors.
+        </p>
+
+        <!-- Literature Review -->
+        <h1>Literature Review</h1>
+        <p>
+            Prior work shows ML potential in LT:
+        </p>
+        <ul>
+            <li><strong>ANNs</strong> predicted 3-month graft survival more accurately than BAR or SOFT scores (AUC 0.82 vs. 0.57–0.62) [1].</li>
+            <li><strong>Neural networks</strong> outperformed MELD-Na in predicting 90-day waitlist mortality (AUROC 0.936 vs. 0.860) [2].</li>
+            <li><strong>GBMs</strong> outperformed logistic regression (AUROC 0.90) for post-LT acute kidney injury [3].</li>
+        </ul>
+        <p>
+            Some propose deep learning combining clinical + histopathology for HCC recurrence, but research is still developing. Most studies are retrospective with limited registry data and lack multicenter validation.
+        </p>
+
+        <!-- Dataset Description -->
+        <h1>Dataset Description</h1>
+        <p>
+            We use a comprehensive, de-identified dataset from the <strong>Organ Procurement and Transplantation Network (OPTN)</strong> via <strong>UNOS</strong>, covering patient-level information from 1987–2025.<br>
+            Includes: Demographics, Clinical Data, Longitudinal Data, Explant Pathology, and Outcomes.
+        </p>
+
+        <h2>Dataset Link</h2>
+        <p>
+            Due to a Data Usage Agreement, raw data cannot be shared. The data dictionary is here:<br>
+            <a href="https://optn.transplant.hrsa.gov/media/1swp2gge/star-file-data-dictionary.xlsx" target="_blank">OPTN Data Dictionary</a>
+        </p>
+
+        <!-- Problem Definition -->
+        <h1>Problem Definition</h1>
+        <p>
+            <strong>Problem:</strong> Current LT tools lack reliability:
+        </p>
+        <ul>
+            <li><strong>Optimize Prioritization/Utility:</strong> Difficulty balancing urgency vs. survival.</li>
+            <li><strong>Predict Long-Term Outcomes:</strong> Limited ability to forecast 5-year survival, graft failure, or HCC recurrence.</li>
+        </ul>
+        <p>
+            <strong>Motivation:</strong>
+        </p>
+        <ul>
+            <li><strong>High Waitlist Mortality:</strong> MELD still leaves patients dying while waiting.</li>
+            <li><strong>Subjectivity:</strong> Donor assessment and pathology vary; AI can standardize.</li>
+            <li><strong>Patient Management:</strong> Predicting complications enables personalized care and drug management.</li>
+        </ul>
+
+        <!-- Methods -->
+        <h1>Methods</h1>
+
+        <h2>Data Preprocessing</h2>
+        <ul>
+            <li><strong>Missing Value Imputation:</strong> Mean/median for static variables; GAIN/MICE for critical/time-based data.</li>
+            <li><strong>Temporal Alignment & Feature Engineering:</strong> Features like rate of change, max/min, MELD-Na variation.</li>
+            <li><strong>Normalization & Scaling:</strong> Standardize continuous variables (e.g., labs, donor age) with Z-scores.</li>
+        </ul>
+
+        <h2>ML Algorithms/Models</h2>
+
+        <p><strong>Supervised</strong></p>
+        <ul>
+            <li><strong>Transformer/TabNet:</strong> Model non-linear interactions in heterogeneous data for 1–5 year mortality.
+                <br><em>Libraries:</em> <code>pytorch-tabnet</code>, <code>pycox</code>, <code>lifelines</code></li>
+            <li><strong>XGBoost:</strong> For short-term outcomes (30-/90-day graft failure, AKI).
+                <br><em>Library:</em> <code>xgboost</code></li>
+            <li><strong>Hierarchical ANN Ensemble:</strong> Separate branches (clinical vs. pathology), combined for outcomes like HCC recurrence.
+                <br><em>Libraries:</em> <code>tensorflow.keras</code>, <code>torch.nn</code></li>
+        </ul>
+
+        <p><strong>Unsupervised</strong></p>
+        <ul>
+            <li><strong>Autoencoders:</strong> Dimensionality reduction for longitudinal data, features fed into supervised models.
+                <br><em>Libraries:</em> <code>tensorflow.keras</code>, <code>pytorch_tabnet.tab_model</code></li>
+            <li><strong>Clustering (K-Means/DBSCAN):</strong> Group donor/recipient profiles; cluster labels improve supervised models.
+                <br><em>Library:</em> <code>scikit-learn</code></li>
+        </ul>
+
+        <!-- Results and Discussion -->
+        <h1>Results and Discussion</h1>
+
+        <h2>Quantitative Metrics</h2>
+        <ul>
+            <li><strong>Survival Models:</strong> Concordance Index, Brief Score, Time Dependent AUROC.</li>
+            <li><strong>Classification Models:</strong> AUROC, Precision-Recall/F1 for imbalanced datasets.</li>
+            <li><strong>Fairness & Interpretability:</strong> Subgroup AUROC, SHAP distributions.</li>
+        </ul>
+
+        <!-- Project Goals -->
+        <h1>Project Goals</h1>
+        <ol>
+            <li>Build mortality prediction models (Binary, Time, Risk) using Transformer and DeepSurv.</li>
+            <li>Use RF + ANN ensembles for 30-day graft failure with real-time risk stratification.</li>
+            <li>Implement HCC recurrence prediction (post-transplant).</li>
+            <li>Ensure fairness and interpretability with feature analysis + clinician dashboard.</li>
+            <li><strong>Sustainability & Ethics:</strong> Unified preprocessing, reproducible workflows, compliance with OPTN/UNOS.</li>
+        </ol>
+
+        <!-- Expected Results -->
+        <h1>Expected Results</h1>
+        <p>
+            By the end of the semester, we aim to deliver:
+        </p>
+
+        <ol>
+            <li><strong>Mortality Prediction Models</strong>
+                <ul>
+                    <li>Transformer/DeepSurv pipelines for 1–5 year mortality risk.</li>
+                    <li>Multi-organ analysis (Kidney, Liver, Heart, Lung).</li>
+                </ul>
+            </li>
+
+            <li><strong>Early Graft Failure Models</strong>
+                <ul>
+                    <li>RF + ANN for 30-day graft failure.</li>
+                    <li>Risk scoring system with feature importance insights.</li>
+                </ul>
+            </li>
+
+            <li><strong>HCC Recurrence Models (Liver)</strong>
+                <ul>
+                    <li>TabNet + ANN ensemble.</li>
+                    <li>Integration of explant pathology (tumor size, vascular invasion, differentiation).</li>
+                </ul>
+            </li>
+
+            <li><strong>Secondary Analyses</strong>
+                <ul>
+                    <li>Drug usage → KDPI prediction.</li>
+                    <li>Acute rejection classification via HLA mismatches + immuno regimen.</li>
+                </ul>
+            </li>
+
+            <li><strong>Cross-Cutting Outputs</strong>
+                <ul>
+                    <li>Dashboard prototype for real-time predictions.</li>
+                    <li>Fairness analysis across demographic groups.</li>
+                </ul>
+            </li>
+        </ol>
+
+
+       
+
+        <!-- References -->
+        <div class="references">
+            <h1>References</h1>
+            <div class="reference-item">
+                [1] ANNs predicted 3-month graft survival more accurately than BAR or SOFT scores (AUC 0.82 vs. 0.57–0.62).
+            </div>
+            <div class="reference-item">
+                [2] Neural networks outperformed MELD-Na in predicting 90-day waitlist mortality (AUROC 0.936 vs. 0.860).
+            </div>
+            <div class="reference-item">
+                [3] GBMs outperformed logistic regression (AUROC 0.90) for post-LT acute kidney injury.
+            </div>
+        </div>
+
+        <!-- Image Section -->
+        <div class="image-container">
+            <img src="image.png" alt="Project Visualization" />
+            <div class="image-caption">
+                Deep Transplant Project Gantt Chart
+            </div>
+        </div>
+
+        <div class="footer">
+            CS 7641 Machine Learning - Project Proposal
+        </div>
+    </div>
+</body>
+</html>
